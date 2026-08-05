@@ -269,6 +269,70 @@
   background-image: var(--gradient-amber);
 }
 
+@utility prose-chat {
+  & > * + * {
+    margin-top: 0.75rem;
+  }
+  & h1,
+  & h2,
+  & h3 {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  & ul,
+  & ol {
+    padding-left: 1.15rem;
+  }
+  & ul {
+    list-style: disc;
+  }
+  & ol {
+    list-style: decimal;
+  }
+  & li + li {
+    margin-top: 0.25rem;
+  }
+  & strong {
+    color: var(--foreground);
+    font-weight: 600;
+  }
+  & a {
+    color: var(--primary);
+    text-decoration: underline;
+  }
+  & code {
+    background: var(--elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 0.05rem 0.3rem;
+    font-size: 0.8125rem;
+  }
+  & pre {
+    background: var(--elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 0.75rem;
+    overflow-x: auto;
+  }
+  & pre code {
+    border: 0;
+    background: transparent;
+    padding: 0;
+  }
+  & table {
+    width: 100%;
+    font-size: 0.8125rem;
+    border-collapse: collapse;
+  }
+  & th,
+  & td {
+    border: 1px solid var(--border);
+    padding: 0.35rem 0.5rem;
+    text-align: left;
+  }
+}
+
 @keyframes fade-up {
   from {
     opacity: 0;
