@@ -52,11 +52,11 @@ const ROADMAP_NAV = [
 type Props = {
   children: ReactNode;
   title: string;
-  subtitle?: string;
-  orgName?: string;
-  plan?: string;
-  userName?: string | null;
-  unread?: number;
+  subtitle?: string | undefined;
+  orgName?: string | undefined;
+  plan?: string | undefined;
+  userName?: string | null | undefined;
+  unread?: number | undefined;
   actions?: ReactNode;
 };
 
