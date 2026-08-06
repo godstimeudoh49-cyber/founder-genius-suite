@@ -91,7 +91,7 @@ export function AppShell({
       >
         <div className="flex items-center justify-between px-5 py-5">
           <Link to="/" className="flex items-center gap-2.5">
-            <span className="grid size-8 place-items-center rounded-lg bg-gradient-amber text-sm font-bold text-primary-foreground">
+            <span className="grid size-8 place-items-center rounded-lg bg-gradient-brand text-sm font-bold text-primary-foreground">
               F
             </span>
             <span className="text-sm font-semibold tracking-tight">FounderOS</span>

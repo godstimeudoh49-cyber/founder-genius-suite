@@ -223,7 +223,7 @@ function ChatWindow({
       <div className="flex-1 space-y-5 overflow-y-auto px-4 py-5 sm:px-6">
         {messages.length === 0 ? (
           <div className="mx-auto max-w-lg pt-10 text-center">
-            <span className="mx-auto grid size-11 place-items-center rounded-xl bg-gradient-amber text-primary-foreground">
+            <span className="mx-auto grid size-11 place-items-center rounded-xl bg-gradient-brand text-primary-foreground">
               <Sparkles className="size-5" />
             </span>
             <h2 className="mt-4 text-lg font-semibold tracking-tight">
@@ -257,7 +257,7 @@ function ChatWindow({
               className={cn("flex gap-3", isUser ? "justify-end" : "justify-start")}
             >
               {!isUser ? (
-                <span className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-lg bg-gradient-amber text-[11px] font-bold text-primary-foreground">
+                <span className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-lg bg-gradient-brand text-[11px] font-bold text-primary-foreground">
                   AI
                 </span>
               ) : null}
