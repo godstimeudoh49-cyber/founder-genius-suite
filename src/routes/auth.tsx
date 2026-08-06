@@ -100,7 +100,7 @@ function AuthPage() {
 
       <div className="relative w-full max-w-md animate-fade-up">
         <Link to="/" className="mb-8 flex items-center justify-center gap-2.5">
-          <span className="grid size-9 place-items-center rounded-lg bg-gradient-amber text-base font-bold text-primary-foreground">
+          <span className="grid size-9 place-items-center rounded-lg bg-gradient-brand text-base font-bold text-primary-foreground">
             F
           </span>
           <span className="text-lg font-semibold tracking-tight">FounderOS</span>
