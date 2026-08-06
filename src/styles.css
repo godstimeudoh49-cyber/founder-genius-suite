@@ -66,9 +66,10 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 
-  --shadow-glow: 0 0 0 1px var(--primary-ring), 0 18px 60px -20px var(--primary-glow);
-  --shadow-panel: 0 1px 0 0 var(--border) inset, 0 24px 60px -32px oklch(0 0 0 / 0.75);
-  --shadow-lift: 0 12px 40px -18px oklch(0 0 0 / 0.55);
+  --shadow-glow: 0 0 0 1px var(--primary-ring), 0 20px 60px -28px var(--primary-glow);
+  --shadow-panel: 0 1px 0 0 var(--border) inset, 0 30px 80px -48px oklch(0 0 0 / 0.8);
+  --shadow-lift: 0 10px 34px -22px oklch(0 0 0 / 0.5);
+
 
   --animate-fade-up: fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-fade-in: fade-in 0.4s ease both;
