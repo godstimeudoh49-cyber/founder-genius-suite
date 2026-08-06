@@ -5,11 +5,15 @@ import { CHAT_MODEL, embedText, requireGatewayKey } from "./ai-gateway.server";
 type Client = SupabaseClient<Database>;
 type Enums = Database["public"]["Enums"];
 
-function check<T>(result: { data: T | null; error: { message: string } | null }): T {
+function check<T>(result: {
+  data: T | null;
+  error: { message: string } | null;
+}): NonNullable<T> {
   if (result.error) throw new Error(result.error.message);
-  if (result.data === null) throw new Error("Record not found");
-  return result.data;
+  if (result.data === null || result.data === undefined) throw new Error("Record not found");
+  return result.data as NonNullable<T>;
 }
+
 
 
 async function logActivity(
