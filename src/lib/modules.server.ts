@@ -6,13 +6,14 @@ type Client = SupabaseClient<Database>;
 type Enums = Database["public"]["Enums"];
 
 function check<T>(result: {
-  data: T | null;
+  data: T;
   error: { message: string } | null;
 }): NonNullable<T> {
   if (result.error) throw new Error(result.error.message);
   if (result.data === null || result.data === undefined) throw new Error("Record not found");
   return result.data as NonNullable<T>;
 }
+
 
 
 
