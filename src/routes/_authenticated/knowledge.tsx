@@ -94,7 +94,7 @@ function KnowledgePage() {
   });
   const search = useMutation({
     mutationFn: useServerFn(searchKnowledge),
-    onSuccess: (payload) => setResults(payload.results as SearchResult[]),
+    onSuccess: (payload: { results: unknown }) => setResults(payload.results as SearchResult[]),
     onError: (e: Error) => toast.error(e.message),
   });
 
