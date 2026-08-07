@@ -28,7 +28,7 @@ export const Route = createFileRoute("/_authenticated/tasks")({
       {
         name: "description",
         content:
-          "Kanban execution board across backlog, todo, in progress, blocked and done, grouped by project.",
+          "Kanban execution board across backlog, todo, in progress, review and done, grouped by project.",
       },
       { property: "og:title", content: "Tasks Board — FounderOS" },
       { property: "og:description", content: "Run execution across every project." },
