@@ -8,7 +8,6 @@ import {
   Brain,
   CalendarDays,
   CreditCard,
-  FileText,
   Kanban,
   LayoutDashboard,
   LogOut,
