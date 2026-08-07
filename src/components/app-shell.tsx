@@ -31,14 +31,13 @@ import { cn } from "@/lib/utils";
 const LIVE_NAV = [
   { to: "/dashboard" as const, label: "Dashboard", icon: LayoutDashboard },
   { to: "/chat" as const, label: "AI Chat", icon: Sparkles },
+  { to: "/crm" as const, label: "CRM & Pipeline", icon: Users },
+  { to: "/tasks" as const, label: "Tasks", icon: Kanban },
+  { to: "/knowledge" as const, label: "Knowledge Base", icon: Brain },
+  { to: "/meetings" as const, label: "Meeting Assistant", icon: Mic },
 ];
 
 const ROADMAP_NAV = [
-  { label: "Knowledge Base", icon: Brain },
-  { label: "Documents", icon: FileText },
-  { label: "Meeting Assistant", icon: Mic },
-  { label: "Tasks", icon: Kanban },
-  { label: "CRM", icon: Users },
   { label: "Email Assistant", icon: Mail },
   { label: "Calendar", icon: CalendarDays },
   { label: "Content Studio", icon: PenLine },
