@@ -39,7 +39,7 @@ export const Route = createFileRoute("/_authenticated/tasks")({
   component: TasksPage,
 });
 
-const COLUMNS = ["backlog", "todo", "in_progress", "blocked", "done"] as const;
+const COLUMNS = ["backlog", "todo", "in_progress", "review", "done"] as const;
 type Status = (typeof COLUMNS)[number];
 const PRIORITIES = ["low", "medium", "high", "urgent"] as const;
 type Priority = (typeof PRIORITIES)[number];
