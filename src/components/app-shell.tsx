@@ -30,6 +30,7 @@ import { cn } from "@/lib/utils";
 const LIVE_NAV = [
   { to: "/dashboard" as const, label: "Dashboard", icon: LayoutDashboard },
   { to: "/chat" as const, label: "AI Chat", icon: Sparkles },
+  { to: "/agents" as const, label: "Automation Agents", icon: Bot },
   { to: "/crm" as const, label: "CRM & Pipeline", icon: Users },
   { to: "/tasks" as const, label: "Tasks", icon: Kanban },
   { to: "/knowledge" as const, label: "Knowledge Base", icon: Brain },
@@ -41,11 +42,11 @@ const ROADMAP_NAV = [
   { label: "Calendar", icon: CalendarDays },
   { label: "Content Studio", icon: PenLine },
   { label: "Analytics", icon: BarChart3 },
-  { label: "Automation", icon: Workflow },
-  { label: "Agents", icon: Bot },
+  { label: "Workflows", icon: Workflow },
   { label: "Billing", icon: CreditCard },
   { label: "Settings", icon: Settings },
 ];
+
 
 type Props = {
   children: ReactNode;

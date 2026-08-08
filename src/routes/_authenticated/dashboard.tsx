@@ -27,6 +27,8 @@ import {
   YAxis,
 } from "recharts";
 import { getDashboard } from "@/lib/workspace.functions";
+import { getWeeklyRevenue } from "@/lib/agents.functions";
+
 import { AppShell } from "@/components/app-shell";
 import { KpiCard } from "@/components/kpi-card";
 import { Badge } from "@/components/ui/badge";
@@ -58,10 +60,23 @@ function money(value: number) {
 
 function DashboardPage() {
   const fetchDashboard = useServerFn(getDashboard);
+  const fetchWeekly = useServerFn(getWeeklyRevenue);
   const { data, isPending, error } = useQuery({
     queryKey: ["dashboard"],
     queryFn: () => fetchDashboard({ data: undefined }),
   });
+  const weeklyQuery = useQuery({
+    queryKey: ["weekly-revenue"],
+    queryFn: () => fetchWeekly({ data: undefined }),
+  });
+  const weekly = weeklyQuery.data?.weekly ?? [];
+  const latestWeek = weekly[weekly.length - 1];
+  const priorWeek = weekly[weekly.length - 2];
+  const weekDelta =
+    latestWeek && priorWeek && Number(priorWeek.revenue) > 0
+      ? ((Number(latestWeek.revenue) - Number(priorWeek.revenue)) / Number(priorWeek.revenue)) * 100
+      : undefined;
+
 
   if (error) {
     return (
@@ -124,6 +139,14 @@ function DashboardPage() {
         <KpiCard label="MRR" value={money(kpis.mrr)} delta={kpis.mrrDelta} hint="vs 30 days ago" icon={CircleDollarSign} />
         <KpiCard label="ARR" value={money(kpis.arr)} hint="annualised run rate" icon={TrendingUp} />
         <KpiCard label="Revenue (30d)" value={money(kpis.revenue30)} hint="collected" icon={Banknote} />
+        <KpiCard
+          label="Revenue this week"
+          value={money(Number(latestWeek?.revenue ?? 0))}
+          {...(weekDelta !== undefined ? { delta: weekDelta } : {})}
+          hint={latestWeek ? `week of ${latestWeek.week_start} · closes Sunday` : "closes Sunday 23:55 UTC"}
+          icon={CalendarDays}
+        />
+
         <KpiCard label="Pipeline" value={money(kpis.pipelineValue)} hint={`${money(kpis.weightedPipeline)} weighted`} icon={Target} />
         <KpiCard label="Open tasks" value={String(kpis.openTasks)} hint={`${kpis.overdueTasks} overdue`} icon={ListChecks} />
         <KpiCard label="Meetings" value={String(meetings.length)} hint="recent, summarised" icon={CalendarDays} />

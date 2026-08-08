@@ -115,8 +115,11 @@ export type Database = {
           enabled: boolean
           id: string
           key: Database["public"]["Enums"]["agent_key"]
+          last_run_at: string | null
           name: string
+          objective: string | null
           org_id: string
+          schedule: string
           system_prompt: string | null
           temperature: number
           tools: Json
@@ -128,8 +131,11 @@ export type Database = {
           enabled?: boolean
           id?: string
           key: Database["public"]["Enums"]["agent_key"]
+          last_run_at?: string | null
           name: string
+          objective?: string | null
           org_id: string
+          schedule?: string
           system_prompt?: string | null
           temperature?: number
           tools?: Json
@@ -141,8 +147,11 @@ export type Database = {
           enabled?: boolean
           id?: string
           key?: Database["public"]["Enums"]["agent_key"]
+          last_run_at?: string | null
           name?: string
+          objective?: string | null
           org_id?: string
+          schedule?: string
           system_prompt?: string | null
           temperature?: number
           tools?: Json
@@ -1300,6 +1309,62 @@ export type Database = {
           },
         ]
       }
+      weekly_revenue: {
+        Row: {
+          ai_tokens: number
+          churned_customers: number
+          created_at: string
+          deals_won: number
+          deals_won_value: number
+          id: string
+          mrr_end: number
+          new_customers: number
+          org_id: string
+          revenue: number
+          updated_at: string
+          week_end: string
+          week_start: string
+        }
+        Insert: {
+          ai_tokens?: number
+          churned_customers?: number
+          created_at?: string
+          deals_won?: number
+          deals_won_value?: number
+          id?: string
+          mrr_end?: number
+          new_customers?: number
+          org_id: string
+          revenue?: number
+          updated_at?: string
+          week_end: string
+          week_start: string
+        }
+        Update: {
+          ai_tokens?: number
+          churned_customers?: number
+          created_at?: string
+          deals_won?: number
+          deals_won_value?: number
+          id?: string
+          mrr_end?: number
+          new_customers?: number
+          org_id?: string
+          revenue?: number
+          updated_at?: string
+          week_end?: string
+          week_start?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "weekly_revenue_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
@@ -1327,6 +1392,7 @@ export type Database = {
           title: string
         }[]
       }
+      rollup_weekly_revenue: { Args: { _week_start?: string }; Returns: number }
     }
     Enums: {
       agent_key:
