@@ -27,6 +27,8 @@ import {
   YAxis,
 } from "recharts";
 import { getDashboard } from "@/lib/workspace.functions";
+import { getWeeklyRevenue } from "@/lib/agents.functions";
+
 import { AppShell } from "@/components/app-shell";
 import { KpiCard } from "@/components/kpi-card";
 import { Badge } from "@/components/ui/badge";
