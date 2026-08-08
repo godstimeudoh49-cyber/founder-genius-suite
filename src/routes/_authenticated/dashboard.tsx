@@ -60,10 +60,23 @@ function money(value: number) {
 
 function DashboardPage() {
   const fetchDashboard = useServerFn(getDashboard);
+  const fetchWeekly = useServerFn(getWeeklyRevenue);
   const { data, isPending, error } = useQuery({
     queryKey: ["dashboard"],
     queryFn: () => fetchDashboard({ data: undefined }),
   });
+  const weeklyQuery = useQuery({
+    queryKey: ["weekly-revenue"],
+    queryFn: () => fetchWeekly({ data: undefined }),
+  });
+  const weekly = weeklyQuery.data?.weekly ?? [];
+  const latestWeek = weekly[weekly.length - 1];
+  const priorWeek = weekly[weekly.length - 2];
+  const weekDelta =
+    latestWeek && priorWeek && Number(priorWeek.revenue) > 0
+      ? ((Number(latestWeek.revenue) - Number(priorWeek.revenue)) / Number(priorWeek.revenue)) * 100
+      : undefined;
+
 
   if (error) {
     return (
