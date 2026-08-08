@@ -301,12 +301,15 @@ export async function runAgent(
       summary: `${agent.name} ran an automation and created ${plan.actions.length} task(s).`,
     });
 
-    await supabase.from("notifications").insert({
-      org_id: orgId,
-      user_id: userId,
-      title: `${agent.name} completed a run`,
-      body: plan.summary.slice(0, 200),
-    });
+    if (userId) {
+      await supabase.from("notifications").insert({
+        org_id: orgId,
+        user_id: userId,
+        title: `${agent.name} completed a run`,
+        body: plan.summary.slice(0, 200),
+      });
+    }
+
 
     return { runId: run.id, output, plan, tokens };
   } catch (error) {
