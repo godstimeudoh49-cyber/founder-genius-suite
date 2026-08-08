@@ -139,6 +139,14 @@ function DashboardPage() {
         <KpiCard label="MRR" value={money(kpis.mrr)} delta={kpis.mrrDelta} hint="vs 30 days ago" icon={CircleDollarSign} />
         <KpiCard label="ARR" value={money(kpis.arr)} hint="annualised run rate" icon={TrendingUp} />
         <KpiCard label="Revenue (30d)" value={money(kpis.revenue30)} hint="collected" icon={Banknote} />
+        <KpiCard
+          label="Revenue this week"
+          value={money(Number(latestWeek?.revenue ?? 0))}
+          {...(weekDelta !== undefined ? { delta: weekDelta } : {})}
+          hint={latestWeek ? `week of ${latestWeek.week_start} · closes Sunday` : "closes Sunday 23:55 UTC"}
+          icon={CalendarDays}
+        />
+
         <KpiCard label="Pipeline" value={money(kpis.pipelineValue)} hint={`${money(kpis.weightedPipeline)} weighted`} icon={Target} />
         <KpiCard label="Open tasks" value={String(kpis.openTasks)} hint={`${kpis.overdueTasks} overdue`} icon={ListChecks} />
         <KpiCard label="Meetings" value={String(meetings.length)} hint="recent, summarised" icon={CalendarDays} />
