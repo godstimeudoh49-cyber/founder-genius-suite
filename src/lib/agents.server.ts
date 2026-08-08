@@ -258,7 +258,7 @@ export async function runAgent(
         status: "todo" as Enums["task_status"],
         priority: action.priority,
         due_date: new Date(Date.now() + action.dueInDays * 86_400_000).toISOString().slice(0, 10),
-        ...(userId ? { created_by: userId } : {}),
+        ...(userId ? { assignee_id: userId } : {}),
       }));
 
       const { error } = await supabase.from("tasks").insert(rows);
