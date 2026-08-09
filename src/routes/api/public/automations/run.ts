@@ -8,17 +8,32 @@ export const Route = createFileRoute("/api/public/automations/run")({
   server: {
     handlers: {
       POST: async ({ request }) => {
-        const key = request.headers.get("apikey") ?? request.headers.get("x-api-key");
-        const expected = process.env["SUPABASE_PUBLISHABLE_KEY"];
-        if (!expected || key !== expected) {
+        const provided =
+          request.headers.get("x-automation-token") ?? request.headers.get("x-automation-secret") ?? "";
+        if (provided.length < 16) return new Response("Unauthorized", { status: 401 });
+
+        const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+
+        // The trigger token lives in a service-role-only table; app users can never read it.
+        const { data: credential } = await supabaseAdmin
+          .from("automation_credentials")
+          .select("token")
+          .eq("name", "cron")
+          .maybeSingle();
+
+        const expected = credential?.token ?? process.env["AUTOMATION_TRIGGER_SECRET"] ?? "";
+        const a = new TextEncoder().encode(provided);
+        const b = new TextEncoder().encode(expected);
+        const equal = a.length === b.length && a.reduce((acc, byte, i) => acc | (byte ^ b[i]!), 0) === 0;
+        if (!expected || !equal) {
           return new Response("Unauthorized", { status: 401 });
         }
 
         try {
-          const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
           const { runDueAutomations } = await import("@/lib/agents.server");
 
           const results = await runDueAutomations(supabaseAdmin, new Date());
+
 
           // Keep the current week's revenue rollup fresh for live dashboards.
           const { error: rollupError } = await supabaseAdmin.rpc("rollup_weekly_revenue", {});

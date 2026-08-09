@@ -119,7 +119,7 @@ function AgentsPage() {
     );
   }
 
-  const { workspace, agents, runs, weekly } = data;
+  const { workspace, agents, runs, weekly, canManageAgents } = data;
   const active = selected ?? agents[0]?.key ?? null;
   const activeRuns = runs.filter((r) => r.agent_key === active);
   const latest = weekly[weekly.length - 1];
@@ -247,7 +247,7 @@ function AgentsPage() {
                       size="sm"
                       variant={agent.schedule === option ? "default" : "outline"}
                       className="h-7 px-2 text-xs capitalize"
-                      disabled={schedule.isPending}
+                      disabled={!canManageAgents || schedule.isPending}
                       onClick={() => schedule.mutate({ agentKey: agent.key, schedule: option })}
                     >
                       {option}
@@ -257,7 +257,7 @@ function AgentsPage() {
                     size="sm"
                     variant="secondary"
                     className="ml-auto h-7 px-2 text-xs"
-                    disabled={run.isPending}
+                    disabled={!canManageAgents || run.isPending}
                     onClick={() => {
                       setSelected(agent.key);
                       run.mutate({ agentKey: agent.key });
@@ -277,6 +277,11 @@ function AgentsPage() {
 
           <div className="hairline mt-4 rounded-xl bg-card p-4 shadow-lift">
             <p className="micro-label mb-2 text-muted-foreground">One-off instruction</p>
+            {!canManageAgents && (
+              <p className="mb-2 text-xs text-muted-foreground">
+                Read-only access — only workspace owners, admins and managers can run agents or change schedules.
+              </p>
+            )}
             <div className="flex flex-col gap-2 sm:flex-row">
               <Input
                 value={instruction}
@@ -284,7 +289,7 @@ function AgentsPage() {
                 placeholder={`Tell the ${agents.find((a) => a.key === active)?.name ?? "agent"} exactly what to do…`}
               />
               <Button
-                disabled={!active || run.isPending || instruction.trim().length < 4}
+                disabled={!canManageAgents || !active || run.isPending || instruction.trim().length < 4}
                 onClick={() => active && run.mutate({ agentKey: active, instruction: instruction.trim() })}
               >
                 {run.isPending ? <Loader2 className="size-4 animate-spin" /> : <Zap className="size-4" />}
