@@ -41,8 +41,8 @@ export const askDecisionCopilot = createServerFn({ method: "POST" })
     }
     return {
       question: input.question.trim().slice(0, 500),
-      context: input.context?.slice(0, 4000),
-      options: input.options?.slice(0, 2000),
+      ...(input.context ? { context: input.context.slice(0, 4000) } : {}),
+      ...(input.options ? { options: input.options.slice(0, 2000) } : {}),
     };
   })
   .handler(async ({ context, data }) => {
