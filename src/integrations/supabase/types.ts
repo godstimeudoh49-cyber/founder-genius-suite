@@ -167,6 +167,56 @@ export type Database = {
           },
         ]
       }
+      ai_usage: {
+        Row: {
+          agent_key: Database["public"]["Enums"]["agent_key"] | null
+          created_at: string
+          estimated_cost: number
+          id: string
+          model: string
+          org_id: string
+          surface: string
+          tokens_in: number
+          tokens_out: number
+          tokens_total: number
+          user_id: string | null
+        }
+        Insert: {
+          agent_key?: Database["public"]["Enums"]["agent_key"] | null
+          created_at?: string
+          estimated_cost?: number
+          id?: string
+          model: string
+          org_id: string
+          surface: string
+          tokens_in?: number
+          tokens_out?: number
+          tokens_total?: number
+          user_id?: string | null
+        }
+        Update: {
+          agent_key?: Database["public"]["Enums"]["agent_key"] | null
+          created_at?: string
+          estimated_cost?: number
+          id?: string
+          model?: string
+          org_id?: string
+          surface?: string
+          tokens_in?: number
+          tokens_out?: number
+          tokens_total?: number
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ai_usage_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       analytics_daily: {
         Row: {
           active_users: number
@@ -564,6 +614,83 @@ export type Database = {
           },
           {
             foreignKeyName: "deals_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      decisions: {
+        Row: {
+          alternative: string | null
+          cited_memory_ids: string[]
+          confidence: number
+          context: string | null
+          created_at: string
+          created_by: string | null
+          decided_at: string | null
+          expected_outcome: string | null
+          id: string
+          next_action: string | null
+          options: string | null
+          org_id: string
+          question: string
+          reasoning: Json
+          recommendation: string | null
+          risks: Json
+          status: string
+          updated_at: string
+          upside: Json
+          verdict: string
+        }
+        Insert: {
+          alternative?: string | null
+          cited_memory_ids?: string[]
+          confidence?: number
+          context?: string | null
+          created_at?: string
+          created_by?: string | null
+          decided_at?: string | null
+          expected_outcome?: string | null
+          id?: string
+          next_action?: string | null
+          options?: string | null
+          org_id: string
+          question: string
+          reasoning?: Json
+          recommendation?: string | null
+          risks?: Json
+          status?: string
+          updated_at?: string
+          upside?: Json
+          verdict?: string
+        }
+        Update: {
+          alternative?: string | null
+          cited_memory_ids?: string[]
+          confidence?: number
+          context?: string | null
+          created_at?: string
+          created_by?: string | null
+          decided_at?: string | null
+          expected_outcome?: string | null
+          id?: string
+          next_action?: string | null
+          options?: string | null
+          org_id?: string
+          question?: string
+          reasoning?: Json
+          recommendation?: string | null
+          risks?: Json
+          status?: string
+          updated_at?: string
+          upside?: Json
+          verdict?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "decisions_org_id_fkey"
             columns: ["org_id"]
             isOneToOne: false
             referencedRelation: "organizations"
@@ -1198,6 +1325,9 @@ export type Database = {
       }
       tasks: {
         Row: {
+          ai_generated: boolean
+          ai_priority_reason: string | null
+          ai_priority_score: number | null
           assignee_id: string | null
           completed_at: string | null
           created_at: string
@@ -1208,11 +1338,16 @@ export type Database = {
           org_id: string
           priority: Database["public"]["Enums"]["task_priority"]
           project_id: string | null
+          source: string
+          source_id: string | null
           status: Database["public"]["Enums"]["task_status"]
           title: string
           updated_at: string
         }
         Insert: {
+          ai_generated?: boolean
+          ai_priority_reason?: string | null
+          ai_priority_score?: number | null
           assignee_id?: string | null
           completed_at?: string | null
           created_at?: string
@@ -1223,11 +1358,16 @@ export type Database = {
           org_id: string
           priority?: Database["public"]["Enums"]["task_priority"]
           project_id?: string | null
+          source?: string
+          source_id?: string | null
           status?: Database["public"]["Enums"]["task_status"]
           title: string
           updated_at?: string
         }
         Update: {
+          ai_generated?: boolean
+          ai_priority_reason?: string | null
+          ai_priority_score?: number | null
           assignee_id?: string | null
           completed_at?: string | null
           created_at?: string
@@ -1238,6 +1378,8 @@ export type Database = {
           org_id?: string
           priority?: Database["public"]["Enums"]["task_priority"]
           project_id?: string | null
+          source?: string
+          source_id?: string | null
           status?: Database["public"]["Enums"]["task_status"]
           title?: string
           updated_at?: string
