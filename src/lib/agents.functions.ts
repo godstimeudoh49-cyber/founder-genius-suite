@@ -57,6 +57,7 @@ export const updateAgentAutomation = createServerFn({ method: "POST" })
     const { loadWorkspace } = await import("./workspace.server");
     const { setAgentAutomation } = await import("./agents.server");
     const workspace = await loadWorkspace(context.supabase, context.userId);
+    assertAgentOperator(workspace.role);
     const patch: { schedule?: Schedule; enabled?: boolean; objective?: string } = {};
     if (data.schedule) patch.schedule = data.schedule;
     if (typeof data.enabled === "boolean") patch.enabled = data.enabled;
