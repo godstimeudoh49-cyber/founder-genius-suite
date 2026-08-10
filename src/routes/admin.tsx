@@ -6,21 +6,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Badge } from "@/components/ui/badge";
 import { ThemeToggle } from "@/components/theme-toggle";
 
-const NAV = [
-  { to: "/admin" as const, label: "Overview" },
-  { to: "/admin/users" as const, label: "Users" },
-  { to: "/admin/organizations" as const, label: "Organizations" },
-  { to: "/admin/subscriptions" as const, label: "Subscriptions" },
-  { to: "/admin/plans" as const, label: "Plans" },
-  { to: "/admin/flags" as const, label: "Feature flags" },
-  { to: "/admin/announcements" as const, label: "Announcements" },
-  { to: "/admin/support" as const, label: "Support" },
-  { to: "/admin/analytics" as const, label: "Analytics" },
-  { to: "/admin/system" as const, label: "System" },
-  { to: "/admin/security" as const, label: "Security" },
-  { to: "/admin/audit" as const, label: "Audit log" },
-  { to: "/admin/settings" as const, label: "Settings" },
-];
+const NAV = [{ to: "/admin" as const, label: "Overview" }];
 
 export const Route = createFileRoute("/admin")({
   ssr: false,
