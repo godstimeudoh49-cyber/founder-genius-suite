@@ -58,6 +58,54 @@ export type Database = {
           },
         ]
       }
+      admin_audit_logs: {
+        Row: {
+          action: string
+          admin_email: string | null
+          admin_id: string | null
+          created_at: string
+          device: string | null
+          id: string
+          ip_address: string | null
+          new_value: Json
+          previous_value: Json
+          reason: string | null
+          target_id: string | null
+          target_label: string | null
+          target_type: string | null
+        }
+        Insert: {
+          action: string
+          admin_email?: string | null
+          admin_id?: string | null
+          created_at?: string
+          device?: string | null
+          id?: string
+          ip_address?: string | null
+          new_value?: Json
+          previous_value?: Json
+          reason?: string | null
+          target_id?: string | null
+          target_label?: string | null
+          target_type?: string | null
+        }
+        Update: {
+          action?: string
+          admin_email?: string | null
+          admin_id?: string | null
+          created_at?: string
+          device?: string | null
+          id?: string
+          ip_address?: string | null
+          new_value?: Json
+          previous_value?: Json
+          reason?: string | null
+          target_id?: string | null
+          target_label?: string | null
+          target_type?: string | null
+        }
+        Relationships: []
+      }
       agent_runs: {
         Row: {
           agent_key: Database["public"]["Enums"]["agent_key"]
@@ -269,6 +317,54 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      announcements: {
+        Row: {
+          audience_id: string | null
+          audience_type: string
+          body: string
+          created_at: string
+          created_by: string | null
+          delivered_count: number
+          id: string
+          kind: string
+          scheduled_at: string | null
+          sent_at: string | null
+          status: string
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          audience_id?: string | null
+          audience_type?: string
+          body: string
+          created_at?: string
+          created_by?: string | null
+          delivered_count?: number
+          id?: string
+          kind?: string
+          scheduled_at?: string | null
+          sent_at?: string | null
+          status?: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          audience_id?: string | null
+          audience_type?: string
+          body?: string
+          created_at?: string
+          created_by?: string | null
+          delivered_count?: number
+          id?: string
+          kind?: string
+          scheduled_at?: string | null
+          sent_at?: string | null
+          status?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
       }
       api_keys: {
         Row: {
@@ -748,6 +844,80 @@ export type Database = {
           },
         ]
       }
+      feature_flag_overrides: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          enabled: boolean
+          flag_key: string
+          id: string
+          scope_id: string
+          scope_type: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          enabled: boolean
+          flag_key: string
+          id?: string
+          scope_id: string
+          scope_type: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          enabled?: boolean
+          flag_key?: string
+          id?: string
+          scope_id?: string
+          scope_type?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "feature_flag_overrides_flag_key_fkey"
+            columns: ["flag_key"]
+            isOneToOne: false
+            referencedRelation: "feature_flags"
+            referencedColumns: ["key"]
+          },
+        ]
+      }
+      feature_flags: {
+        Row: {
+          created_at: string
+          description: string | null
+          enabled_globally: boolean
+          id: string
+          key: string
+          name: string
+          rollout_at: string | null
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          description?: string | null
+          enabled_globally?: boolean
+          id?: string
+          key: string
+          name: string
+          rollout_at?: string | null
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          enabled_globally?: boolean
+          id?: string
+          key?: string
+          name?: string
+          rollout_at?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       integrations: {
         Row: {
           config: Json
@@ -1184,6 +1354,168 @@ export type Database = {
         }
         Relationships: []
       }
+      platform_admins: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          id: string
+          note: string | null
+          role: Database["public"]["Enums"]["platform_role"]
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          note?: string | null
+          role?: Database["public"]["Enums"]["platform_role"]
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          note?: string | null
+          role?: Database["public"]["Enums"]["platform_role"]
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      platform_plans: {
+        Row: {
+          archived: boolean
+          branding: Json
+          created_at: string
+          description: string | null
+          features: Json
+          id: string
+          interval: string
+          key: string
+          limits: Json
+          name: string
+          price_annual: number
+          price_monthly: number
+          sort_order: number
+          updated_at: string
+        }
+        Insert: {
+          archived?: boolean
+          branding?: Json
+          created_at?: string
+          description?: string | null
+          features?: Json
+          id?: string
+          interval?: string
+          key: string
+          limits?: Json
+          name: string
+          price_annual?: number
+          price_monthly?: number
+          sort_order?: number
+          updated_at?: string
+        }
+        Update: {
+          archived?: boolean
+          branding?: Json
+          created_at?: string
+          description?: string | null
+          features?: Json
+          id?: string
+          interval?: string
+          key?: string
+          limits?: Json
+          name?: string
+          price_annual?: number
+          price_monthly?: number
+          sort_order?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      platform_settings: {
+        Row: {
+          created_at: string
+          key: string
+          updated_at: string
+          updated_by: string | null
+          value: Json
+        }
+        Insert: {
+          created_at?: string
+          key: string
+          updated_at?: string
+          updated_by?: string | null
+          value?: Json
+        }
+        Update: {
+          created_at?: string
+          key?: string
+          updated_at?: string
+          updated_by?: string | null
+          value?: Json
+        }
+        Relationships: []
+      }
+      platform_user_state: {
+        Row: {
+          account_status: string
+          country: string | null
+          created_at: string
+          credits: number
+          deleted_at: string | null
+          device: string | null
+          last_activity_at: string | null
+          last_login_at: string | null
+          login_count: number
+          login_disabled: boolean
+          suspended_at: string | null
+          suspended_reason: string | null
+          timezone: string | null
+          trial_ends_at: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          account_status?: string
+          country?: string | null
+          created_at?: string
+          credits?: number
+          deleted_at?: string | null
+          device?: string | null
+          last_activity_at?: string | null
+          last_login_at?: string | null
+          login_count?: number
+          login_disabled?: boolean
+          suspended_at?: string | null
+          suspended_reason?: string | null
+          timezone?: string | null
+          trial_ends_at?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          account_status?: string
+          country?: string | null
+          created_at?: string
+          credits?: number
+          deleted_at?: string | null
+          device?: string | null
+          last_activity_at?: string | null
+          last_login_at?: string | null
+          login_count?: number
+          login_disabled?: boolean
+          suspended_at?: string | null
+          suspended_reason?: string | null
+          timezone?: string | null
+          trial_ends_at?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           avatar_url: string | null
@@ -1319,6 +1651,164 @@ export type Database = {
             columns: ["org_id"]
             isOneToOne: false
             referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      support_access_grants: {
+        Row: {
+          admin_id: string
+          created_at: string
+          expires_at: string
+          granted_at: string
+          id: string
+          org_id: string
+          reason: string
+          revoked_at: string | null
+          ticket_id: string | null
+          updated_at: string
+        }
+        Insert: {
+          admin_id: string
+          created_at?: string
+          expires_at: string
+          granted_at?: string
+          id?: string
+          org_id: string
+          reason: string
+          revoked_at?: string | null
+          ticket_id?: string | null
+          updated_at?: string
+        }
+        Update: {
+          admin_id?: string
+          created_at?: string
+          expires_at?: string
+          granted_at?: string
+          id?: string
+          org_id?: string
+          reason?: string
+          revoked_at?: string | null
+          ticket_id?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "support_access_grants_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "support_access_grants_ticket_id_fkey"
+            columns: ["ticket_id"]
+            isOneToOne: false
+            referencedRelation: "support_tickets"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      support_ticket_messages: {
+        Row: {
+          author_id: string | null
+          author_kind: string
+          body: string
+          created_at: string
+          id: string
+          internal: boolean
+          ticket_id: string
+        }
+        Insert: {
+          author_id?: string | null
+          author_kind?: string
+          body: string
+          created_at?: string
+          id?: string
+          internal?: boolean
+          ticket_id: string
+        }
+        Update: {
+          author_id?: string | null
+          author_kind?: string
+          body?: string
+          created_at?: string
+          id?: string
+          internal?: boolean
+          ticket_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "support_ticket_messages_ticket_id_fkey"
+            columns: ["ticket_id"]
+            isOneToOne: false
+            referencedRelation: "support_tickets"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      support_tickets: {
+        Row: {
+          assigned_to: string | null
+          body: string
+          created_at: string
+          first_response_at: string | null
+          id: string
+          org_id: string | null
+          priority: string
+          requester_email: string | null
+          requester_id: string | null
+          resolved_at: string | null
+          status: string
+          subject: string
+          subscription_id: string | null
+          updated_at: string
+        }
+        Insert: {
+          assigned_to?: string | null
+          body: string
+          created_at?: string
+          first_response_at?: string | null
+          id?: string
+          org_id?: string | null
+          priority?: string
+          requester_email?: string | null
+          requester_id?: string | null
+          resolved_at?: string | null
+          status?: string
+          subject: string
+          subscription_id?: string | null
+          updated_at?: string
+        }
+        Update: {
+          assigned_to?: string | null
+          body?: string
+          created_at?: string
+          first_response_at?: string | null
+          id?: string
+          org_id?: string | null
+          priority?: string
+          requester_email?: string | null
+          requester_id?: string | null
+          resolved_at?: string | null
+          status?: string
+          subject?: string
+          subscription_id?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "support_tickets_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "support_tickets_subscription_id_fkey"
+            columns: ["subscription_id"]
+            isOneToOne: false
+            referencedRelation: "subscriptions"
             referencedColumns: ["id"]
           },
         ]
@@ -1547,7 +2037,12 @@ export type Database = {
         }
         Returns: boolean
       }
+      has_support_access: {
+        Args: { _admin: string; _org: string }
+        Returns: boolean
+      }
       is_org_member: { Args: { _org: string }; Returns: boolean }
+      is_platform_admin: { Args: { _user?: string }; Returns: boolean }
       match_memories: {
         Args: { _org: string; match_count?: number; query_embedding: string }
         Returns: {
@@ -1557,6 +2052,10 @@ export type Database = {
           source: Database["public"]["Enums"]["memory_source"]
           title: string
         }[]
+      }
+      platform_role_of: {
+        Args: { _user?: string }
+        Returns: Database["public"]["Enums"]["platform_role"]
       }
       rollup_weekly_revenue: { Args: { _week_start?: string }; Returns: number }
     }
@@ -1589,6 +2088,7 @@ export type Database = {
         | "task"
         | "chat"
       org_role: "owner" | "admin" | "manager" | "member" | "viewer"
+      platform_role: "owner" | "admin" | "support" | "analyst"
       project_status:
         | "planning"
         | "active"
@@ -1762,6 +2262,7 @@ export const Constants = {
         "chat",
       ],
       org_role: ["owner", "admin", "manager", "member", "viewer"],
+      platform_role: ["owner", "admin", "support", "analyst"],
       project_status: [
         "planning",
         "active",
