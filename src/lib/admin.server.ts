@@ -446,14 +446,14 @@ export async function runUserAction(
     case "suspend": {
       assertWrite(admin);
       next = { account_status: "suspended", suspended_at: new Date().toISOString(), suspended_reason: input.reason ?? null, login_disabled: true };
-      await supabaseAdmin.from("platform_user_state").update(next).eq("user_id", input.userId);
+      await supabaseAdmin.from("platform_user_state").update(next as never).eq("user_id", input.userId);
       await supabaseAdmin.auth.admin.updateUserById(input.userId, { ban_duration: "876000h" });
       break;
     }
     case "reactivate": {
       assertWrite(admin);
       next = { account_status: "active", suspended_at: null, suspended_reason: null, login_disabled: false };
-      await supabaseAdmin.from("platform_user_state").update(next).eq("user_id", input.userId);
+      await supabaseAdmin.from("platform_user_state").update(next as never).eq("user_id", input.userId);
       await supabaseAdmin.auth.admin.updateUserById(input.userId, { ban_duration: "none" });
       break;
     }
@@ -462,7 +462,7 @@ export async function runUserAction(
       assertWrite(admin);
       const disabled = input.action === "disable_login";
       next = { login_disabled: disabled };
-      await supabaseAdmin.from("platform_user_state").update(next).eq("user_id", input.userId);
+      await supabaseAdmin.from("platform_user_state").update(next as never).eq("user_id", input.userId);
       await supabaseAdmin.auth.admin.updateUserById(input.userId, {
         ban_duration: disabled ? "876000h" : "none",
       });
@@ -471,14 +471,14 @@ export async function runUserAction(
     case "soft_delete": {
       assertWrite(admin);
       next = { account_status: "deleted", deleted_at: new Date().toISOString(), login_disabled: true };
-      await supabaseAdmin.from("platform_user_state").update(next).eq("user_id", input.userId);
+      await supabaseAdmin.from("platform_user_state").update(next as never).eq("user_id", input.userId);
       await supabaseAdmin.auth.admin.updateUserById(input.userId, { ban_duration: "876000h" });
       break;
     }
     case "restore": {
       assertWrite(admin);
       next = { account_status: "active", deleted_at: null, login_disabled: false };
-      await supabaseAdmin.from("platform_user_state").update(next).eq("user_id", input.userId);
+      await supabaseAdmin.from("platform_user_state").update(next as never).eq("user_id", input.userId);
       await supabaseAdmin.auth.admin.updateUserById(input.userId, { ban_duration: "none" });
       break;
     }
@@ -504,7 +504,7 @@ export async function runUserAction(
       const delta = Math.abs(Math.trunc(input.amount ?? 0)) * (input.action === "add_credits" ? 1 : -1);
       const credits = Math.max((before.credits ?? 0) + delta, 0);
       next = { credits };
-      await supabaseAdmin.from("platform_user_state").update(next).eq("user_id", input.userId);
+      await supabaseAdmin.from("platform_user_state").update(next as never).eq("user_id", input.userId);
       break;
     }
     case "extend_trial": {
@@ -513,7 +513,7 @@ export async function runUserAction(
       const base = before.trial_ends_at ? new Date(before.trial_ends_at) : new Date();
       const trial = new Date(Math.max(base.getTime(), Date.now()) + days * DAY).toISOString();
       next = { trial_ends_at: trial };
-      await supabaseAdmin.from("platform_user_state").update(next).eq("user_id", input.userId);
+      await supabaseAdmin.from("platform_user_state").update(next as never).eq("user_id", input.userId);
       break;
     }
     case "change_plan": {
@@ -555,7 +555,7 @@ export async function runUserAction(
         ...(input.jobTitle ? { job_title: input.jobTitle.slice(0, 120) } : {}),
       };
       if (Object.keys(next).length > 0) {
-        await supabaseAdmin.from("profiles").update(next).eq("id", input.userId);
+        await supabaseAdmin.from("profiles").update(next as never).eq("id", input.userId);
       }
       break;
     }
@@ -642,22 +642,22 @@ export async function runOrgAction(
     case "suspend":
       assertWrite(admin);
       next = { billing_status: "suspended" };
-      await supabaseAdmin.from("organizations").update(next).eq("id", input.orgId);
+      await supabaseAdmin.from("organizations").update(next as never).eq("id", input.orgId);
       break;
     case "reactivate":
       assertWrite(admin);
       next = { billing_status: "active" };
-      await supabaseAdmin.from("organizations").update(next).eq("id", input.orgId);
+      await supabaseAdmin.from("organizations").update(next as never).eq("id", input.orgId);
       break;
     case "rename":
       assertWrite(admin);
       next = { name: (input.name ?? before.name).slice(0, 120) };
-      await supabaseAdmin.from("organizations").update(next).eq("id", input.orgId);
+      await supabaseAdmin.from("organizations").update(next as never).eq("id", input.orgId);
       break;
     case "change_plan":
       assertWrite(admin);
       next = { plan: input.plan ?? "free" };
-      await supabaseAdmin.from("organizations").update(next).eq("id", input.orgId);
+      await supabaseAdmin.from("organizations").update(next as never).eq("id", input.orgId);
       await supabaseAdmin.from("subscriptions").update({ plan: input.plan ?? "free" }).eq("org_id", input.orgId);
       break;
     case "transfer_owner": {
@@ -680,7 +680,7 @@ export async function runOrgAction(
     case "delete":
       assertWrite(admin);
       next = { billing_status: "deleted" };
-      await supabaseAdmin.from("organizations").update(next).eq("id", input.orgId);
+      await supabaseAdmin.from("organizations").update(next as never).eq("id", input.orgId);
       break;
     default:
       throw new Error("Unknown action");
@@ -771,7 +771,7 @@ export async function runSubscriptionAction(
     default:
       throw new Error("Unknown action");
   }
-  const { error } = await supabaseAdmin.from("subscriptions").update(patch).eq("id", input.subscriptionId);
+  const { error } = await supabaseAdmin.from("subscriptions").update(patch as never).eq("id", input.subscriptionId);
   if (error) throw new Error(error.message);
   if (patch['plan']) {
     await supabaseAdmin.from("organizations").update({ plan: patch['plan'] as string }).eq("id", before.org_id);
@@ -928,7 +928,7 @@ export async function setFlag(
     enabled_globally: input.enabled,
     rollout_at: input.rolloutAt ?? null,
   };
-  const { error } = await supabaseAdmin.from("feature_flags").update(patch).eq("key", input.key);
+  const { error } = await supabaseAdmin.from("feature_flags").update(patch as never).eq("key", input.key);
   if (error) throw new Error(error.message);
   await audit(admin, meta, {
     action: "flag.global_set",
@@ -1143,7 +1143,7 @@ export async function runTicketAction(
   }
 
   if (Object.keys(patch).length > 0) {
-    await supabaseAdmin.from("support_tickets").update(patch).eq("id", input.ticketId);
+    await supabaseAdmin.from("support_tickets").update(patch as never).eq("id", input.ticketId);
   }
   await audit(admin, meta, {
     action: `ticket.${input.action}`,
