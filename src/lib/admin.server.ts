@@ -64,7 +64,7 @@ export async function audit(
     action: string;
     targetType?: string;
     targetId?: string;
-    targetLabel?: string;
+    targetLabel?: string | null;
     previous?: unknown;
     next?: unknown;
     reason?: string | null;
@@ -884,10 +884,9 @@ export async function savePlan(
   const { data: before } = input.id
     ? await supabaseAdmin.from("platform_plans").select("*").eq("id", input.id).maybeSingle()
     : { data: null };
-  const { error } = await supabaseAdmin.from("platform_plans").upsert(
-    input.id ? { id: input.id, ...payload } : payload,
-    { onConflict: "key" },
-  );
+  const { error } = await supabaseAdmin
+    .from("platform_plans")
+    .upsert((input.id ? { id: input.id, ...payload } : payload) as never, { onConflict: "key" });
   if (error) throw new Error(error.message);
   await audit(admin, meta, {
     action: before ? "plan.updated" : "plan.created",
